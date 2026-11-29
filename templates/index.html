@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClipFetch — Video & Audio Downloader</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-icon">▶</span><span>ClipFetch</span></a>
+      <span class="top-note"><i></i> Simple video & audio downloader</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">POWERED BY yt-dlp</div>
+      <h1>Save the video.<br><span>Keep every audio track.</span></h1>
+      <p class="sub">Paste a YouTube link and choose what you want to download.</p>
+
+      <div class="url-card">
+        <label for="url">VIDEO URL</label>
+        <div class="url-row">
+          <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+          <button id="inspectBtn" class="primary">Check video <span>→</span></button>
+        </div>
+        <div class="hint">YouTube video links only · Single videos, not playlists</div>
+      </div>
+    </section>
+
+    <section id="videoCard" class="video-card hidden">
+      <div class="video-info">
+        <img id="thumb" alt="Video thumbnail">
+        <div class="video-meta">
+          <div class="eyebrow">VIDEO FOUND</div>
+          <h2 id="videoTitle"></h2>
+          <p id="videoDetails"></p>
+        </div>
+      </div>
+      <div class="mix multi">
+        <div class="mix-head"><span class="option-icon">≋</span><span><b>Multi-audio video</b><small>Add several audio tracks (e.g. original + dubbed languages) to one video file</small></span></div>
+        <div class="mix-grid two">
+          <label>VIDEO QUALITY<select id="multiVideoSelect"></select></label>
+          <label>OUTPUT FORMAT<div id="multiFormat" class="fixed-format">Select an audio track</div></label>
+        </div>
+        <p class="track-note keep">One track → MP4. Two or more → MKV, each kept as a separate track with its language tag so you can switch in your player.</p>
+        <div class="check-head"><span>AUDIO TRACKS <em id="multiCount">0 selected</em></span><span class="check-actions"><button type="button" id="multiAll" class="text-btn">Select all</button><button type="button" id="multiNone" class="text-btn">Clear</button></span></div>
+        <div id="multiAudioList" class="check-list"></div>
+        <div class="mix-foot"><span id="multiEstimate"></span><button id="multiBtn" class="primary" disabled>Combine &amp; download <span>↓</span></button></div>
+      </div>
+    </section>
+
+    <section id="progressCard" class="progress-card hidden">
+      <div class="progress-head"><b id="progressTitle">Preparing download</b><span id="progressPct">0%</span></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <p id="progressMessage">Waiting…</p>
+      <a id="downloadBtn" class="download-btn hidden" href="#">Download file <span>↓</span></a>
+      <button id="resetBtn" class="text-btn hidden">Download another video</button>
+    </section>
+
+    <div id="error" class="error hidden" role="alert"></div>
+
+    <section class="how">
+      <div><span>01</span><b>Paste a link</b><small>Enter a YouTube video URL.</small></div>
+      <div><span>02</span><b>Choose a format</b><small>Pick a quality and your audio tracks.</small></div>
+      <div><span>03</span><b>Save your file</b><small>Wait for processing, then download.</small></div>
+    </section>
+    <footer>Use only for content you own or are authorized to download. Respect copyright and the platform’s terms. Files are deleted from the server once your download completes.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
